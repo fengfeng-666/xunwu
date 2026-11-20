@@ -9,6 +9,8 @@
 
 启动与验证步骤见[开发与交接指南](DEVELOPMENT.md)。开发里程碑见[一期开发档期](PHASE-1-SCHEDULE.md)，平台授权与实测进度见[平台验证矩阵](PLATFORM-VALIDATION.md)。
 
+淘宝联盟备案演示站使用独立的 Nginx 镜像。镜像推送、服务器更新和 `root.txt` 上传步骤见 [Docker 发布](DEVELOPMENT.md#docker-发布)。
+
 **预览**
 
 在项目目录运行 `python3 -m http.server 8765`，并在浏览器访问 `http://localhost:8765`。

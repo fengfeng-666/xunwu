@@ -35,6 +35,7 @@ svg { display: block; width: 18px; height: 18px; }
 button.brand { border: 0; background: transparent; border-radius: 9px; padding: 4px 7px 4px 4px; }
 .brand img { display: block; flex: none; }
 .brand strong { font-size: 18px; font-weight: 730; letter-spacing: .035em; }
+.demo-label { color: var(--muted); font-size: 12px; }
 
 .workspace { min-height: calc(100dvh - var(--topbar-height)); }
 .conversation-wrap { width: min(var(--chat-width), calc(100% - 48px)); margin: auto; }

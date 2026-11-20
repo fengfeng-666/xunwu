@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf9f6">
+    <title>寻物 · AI 购物助手</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <button type="button" class="icon-button menu-button" data-action="open-drawer" aria-label="打开侧栏" aria-expanded="false" aria-controls="sidebar" title="打开侧栏"><span data-icon="sidebar"></span></button>
+      <button type="button" class="brand" data-action="search" aria-label="寻物，返回对话"><img src="assets/logo.svg" width="30" height="30" alt=""><strong>寻物</strong></button>
+    </header>
+    <main class="workspace">
+      <section id="search-view" class="conversation" aria-label="与寻物对话">
+        <div class="conversation-wrap">
+          <div id="welcome" class="welcome">
+            <div class="welcome-mark"><img src="assets/logo.svg" alt="" width="76" height="76"></div>
+            <h1>今天想买点什么？</h1>
+          </div>
+          <div id="search-content" role="log" aria-label="对话记录" aria-live="polite" aria-relevant="additions text" hidden></div>
+          <div class="composer">
+            <form id="search-form">
+              <input id="query" aria-label="输入购物需求" placeholder="说说你想买什么…" maxlength="160" autocomplete="off" required>
+              <button class="send-button" type="submit" aria-label="发送" title="发送"><span data-icon="arrow-up"></span></button>
+            </form>
+            <div class="suggestions" id="suggestions" aria-label="试试这样问">
+              <button type="button" data-action="prompt" data-value="想买一副 800 元以内的通勤降噪耳机"><span data-icon="headphones"></span> 通勤耳机 <span data-icon="arrow-up-right"></span></button>
+              <button type="button" data-action="prompt" data-value="我想买电脑"><span data-icon="laptop"></span> 挑台电脑 <span data-icon="arrow-up-right"></span></button>
+              <button type="button" data-action="prompt" data-value="50 元以内的零食"><span data-icon="food"></span> 买点零食 <span data-icon="arrow-up-right"></span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="sidebar" aria-label="寻物侧栏">
+      <div class="drawer-head">
+        <div class="brand"><img src="assets/logo.svg" width="34" height="34" alt=""><strong>寻物</strong></div>
+        <button type="button" class="icon-button" data-action="close-drawer" aria-label="收起侧栏" title="收起侧栏"><span data-icon="close"></span></button>
+      </div>
+      <nav class="navigation" aria-label="主要导航">
+        <button type="button" class="new-search" data-action="new"><span data-icon="plus"></span> 新建对话</button>
+        <button type="button" data-action="favorites" id="favorites-nav" aria-pressed="false"><span data-icon="bookmark"></span> 我的收藏 <span class="nav-arrow" data-icon="chevron-right"></span></button>
+      </nav>
+      <div class="drawer-body">
+        <div id="drawer-home">
+          <section class="recents" aria-labelledby="history-title">
+            <h2 id="history-title">最近对话</h2>
+            <div id="history"></div>
+          </section>
+          <details class="drawer-examples" id="examples">
+            <summary><span data-icon="sparkles"></span> 演示场景 <span class="nav-arrow" data-icon="chevron-down"></span></summary>
+            <div class="example-menu">
+              <button type="button" data-action="scenario" data-value="normal">通勤耳机推荐</button>
+              <button type="button" data-action="scenario" data-value="exact">指定型号同款比价</button>
+              <button type="button" data-action="scenario" data-value="partial">部分平台不可用</button>
+              <button type="button" data-action="scenario" data-value="empty">预算内无结果</button>
+              <button type="button" data-action="scenario" data-value="failure">全部平台检索失败</button>
+              <button type="button" data-action="scenario" data-value="expired">报价链接已失效</button>
+            </div>
+          </details>
+        </div>
+        <section id="favorites-view" aria-labelledby="favorites-title" hidden>
+          <div class="favorites-head">
+            <button type="button" class="icon-button" data-action="drawer-home" aria-label="返回侧栏首页"><span data-icon="arrow-left"></span></button>
+            <h2 id="favorites-title">收藏夹</h2>
+            <button type="button" class="icon-button" data-action="new-folder" aria-label="新建收藏夹" title="新建收藏夹"><span data-icon="plus"></span></button>
+          </div>
+          <div id="folders" class="folder-tabs" aria-label="切换收藏夹"></div>
+          <div id="favorite-products"></div>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

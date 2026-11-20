@@ -1,0 +1,279 @@
+# 定义 Web 购物对话的接口、请求响应结构和调用样例。
+openapi: 3.1.0
+info:
+  title: 寻物 Web 样本 API
+  version: 1.0.0
+servers:
+  - url: /api
+paths:
+  /conversations:
+    post:
+      operationId: createConversation
+      responses:
+        '201':
+          description: 新建空会话
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: {type: string, format: uuid}
+              example: {id: 7d1d24fc-0b5c-4e23-be28-d7eea3ab8d5c}
+  /conversations/{id}/turns:
+    post:
+      operationId: createTurn
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TurnInput'
+            examples:
+              text:
+                value: {text: 我想买电脑}
+              option:
+                value: {optionId: 'format:laptop'}
+      responses:
+        '200':
+          description: 已保存的对话轮次
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TurnResult'
+              examples:
+                question:
+                  value:
+                    status: question
+                    dataSource: sample
+                    criteria: {category: computer}
+                    message: 想买笔记本还是台式电脑？
+                    question:
+                      field: format
+                      prompt: 想买笔记本还是台式电脑？
+                      options:
+                        - {id: 'format:desktop', label: 台式机}
+                        - {id: 'format:laptop', label: 笔记本}
+                        - {id: 'format:any', label: 不限}
+                    products: []
+                    platforms: []
+                recommendations:
+                  value:
+                    status: recommendations
+                    dataSource: sample
+                    criteria: {category: computer, format: laptop, budgetCents: 500000, budgetUnlimited: false}
+                    message: 为你找到这些样本商品
+                    question: null
+                    products:
+                      - id: note-14
+                        name: Note 14 轻薄笔记本
+                        brand: 演示品牌
+                        model: Note 14
+                        spec: 银色 · 16GB / 512GB
+                        image: null
+                        evidence: {summary: '16GB 内存适合日常办公多开，机身约 1.4kg。', feature: '16GB 内存 · 512GB SSD'}
+                        reason: 16GB 内存适合日常办公多开，机身约 1.4kg。
+                        offers:
+                          - id: note-14-jd
+                            platform: jd
+                            sku: demo-jd-note14
+                            itemPriceCents: 369900
+                            requiredFeeCents: 0
+                            totalCents: 369900
+                            status: available
+                            terms: 普通购买 · 样本免配送费
+                            checkedAt: '2026-11-19T00:00:00Z'
+                            sales: 1,000+（样本商品口径）
+                            stars: 4.8
+                            ratingCount: 830
+                            purchaseUrl: https://example.com/xunwu/jd/note-14-jd
+                    platforms:
+                      - {platform: taobao, status: searched}
+                      - {platform: jd, status: searched}
+                      - {platform: pdd, status: searched}
+                no_results:
+                  value:
+                    status: no_results
+                    dataSource: sample
+                    criteria: {category: headphones, model: WH-CH720N, budgetCents: 10000, budgetUnlimited: false}
+                    message: 样本中没有满足当前条件的可用报价。
+                    question: null
+                    products: []
+                    platforms:
+                      - {platform: taobao, status: searched}
+                      - {platform: jd, status: searched}
+                      - {platform: pdd, status: searched}
+                search_failed:
+                  value:
+                    status: search_failed
+                    dataSource: sample
+                    criteria: {category: headphones, model: WH-CH720N}
+                    message: 暂时无法检索，请稍后再试。
+                    question: null
+                    products: []
+                    platforms:
+                      - {platform: taobao, status: failed}
+                      - {platform: jd, status: failed}
+                      - {platform: pdd, status: failed}
+        '400':
+          description: 请求格式错误，或选项不属于当前追问
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: 会话不存在
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+components:
+  schemas:
+    Criteria:
+      type: object
+      description: null 或未传字段表示尚未确认。金额为人民币分。budgetUnlimited 为 true 时 budgetCents 为空。
+      additionalProperties: false
+      properties:
+        category: {enum: [computer, headphones, food, null]}
+        format: {enum: [laptop, desktop, overEar, inEar, snacks, instant, fresh, any, null]}
+        model: {type: [string, 'null'], minLength: 1, maxLength: 80}
+        spec: {type: [string, 'null'], minLength: 1, maxLength: 60}
+        usage: {enum: [commute, office, null]}
+        budgetCents: {type: [integer, 'null'], minimum: 1, maximum: 2147483647}
+        budgetUnlimited: {type: [boolean, 'null']}
+        noiseCancellation: {type: [boolean, 'null']}
+    TurnInput:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [text]
+          properties:
+            text: {type: string, minLength: 1, maxLength: 160, pattern: '\S'}
+        - type: object
+          additionalProperties: false
+          required: [optionId]
+          properties:
+            optionId: {type: string, minLength: 1, maxLength: 64}
+    TurnResult:
+      type: object
+      required: [status, dataSource, criteria, question, products, platforms, message]
+      properties:
+        status: {enum: [question, recommendations, no_results, search_failed]}
+        dataSource: {const: sample}
+        criteria:
+          $ref: '#/components/schemas/Criteria'
+        question:
+          oneOf:
+            - $ref: '#/components/schemas/Question'
+            - type: 'null'
+        products:
+          type: array
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/Product'
+        platforms:
+          type: array
+          description: 追问阶段为空。检索阶段包含三个平台的模拟状态。
+          items:
+            type: object
+            required: [platform, status]
+            properties:
+              platform:
+                $ref: '#/components/schemas/Platform'
+              status: {enum: [searched, failed]}
+        message: {type: string}
+      allOf:
+        - if:
+            properties:
+              status: {const: question}
+          then:
+            properties:
+              question: {$ref: '#/components/schemas/Question'}
+              products: {maxItems: 0}
+              platforms: {maxItems: 0}
+          else:
+            properties:
+              question: {type: 'null'}
+              platforms: {minItems: 3, maxItems: 3}
+        - if:
+            properties:
+              status: {const: recommendations}
+          then:
+            properties:
+              products: {minItems: 1}
+          else:
+            properties:
+              products: {maxItems: 0}
+    Question:
+      type: object
+      required: [field, prompt, options]
+      properties:
+        field: {enum: [category, format, budget]}
+        prompt: {type: string}
+        options:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [id, label]
+            properties:
+              id: {type: string}
+              label: {type: string}
+    Product:
+      type: object
+      required: [id, name, brand, model, spec, image, evidence, reason, offers]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        brand: {type: string}
+        model: {type: string}
+        spec: {type: string}
+        image: {type: [string, 'null']}
+        evidence: {type: object, additionalProperties: {type: string}}
+        reason: {type: string}
+        offers:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Offer'
+    Offer:
+      type: object
+      required: [id, platform, sku, itemPriceCents, requiredFeeCents, totalCents, status, terms, checkedAt, sales, stars, ratingCount, purchaseUrl]
+      properties:
+        id: {type: string}
+        platform:
+          $ref: '#/components/schemas/Platform'
+        sku: {type: string}
+        itemPriceCents: {type: integer, minimum: 0}
+        requiredFeeCents: {type: integer, minimum: 0}
+        totalCents: {type: integer, minimum: 0}
+        status: {enum: [available, restricted, expired]}
+        terms: {type: string}
+        checkedAt: {type: string, format: date-time}
+        sales: {type: [string, 'null']}
+        stars: {type: [number, 'null'], minimum: 0, maximum: 5}
+        ratingCount: {type: [integer, 'null'], minimum: 0}
+        purchaseUrl: {type: [string, 'null'], format: uri}
+      if:
+        properties:
+          status: {const: available}
+      then:
+        properties:
+          purchaseUrl: {type: string}
+      else:
+        properties:
+          purchaseUrl: {type: 'null'}
+    Platform:
+      enum: [taobao, jd, pdd]
+    Problem:
+      type: object
+      required: [status, title]
+      properties:
+        status: {type: integer}
+        title: {type: string}
+        detail: {type: string}

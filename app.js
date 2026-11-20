@@ -1,3 +1,4 @@
+// 驱动静态原型的对话、样本推荐、报价详情和浏览器收藏功能。
 const icons = {
   sidebar: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',

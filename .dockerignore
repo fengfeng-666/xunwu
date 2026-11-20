@@ -1,0 +1,11 @@
+# 排除根目录 Docker 构建不需要的仓库元数据、本地配置和构建产物。
+.git
+.env
+**/node_modules
+**/dist
+**/target
+**/__pycache__
+**/.venv
+**/.pytest_cache
+**/test-results
+**/playwright-report

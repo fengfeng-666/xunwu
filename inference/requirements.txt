@@ -1,0 +1,4 @@
+# 固定 FastAPI、Pydantic 和 Uvicorn 的版本，供推理服务安装。
+fastapi==0.135.2
+pydantic==2.12.5
+uvicorn==0.42.0

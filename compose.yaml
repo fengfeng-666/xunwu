@@ -1,0 +1,61 @@
+# 编排本地 Web、业务 API、推理和 MySQL 服务，定义启动依赖与端口。
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: xunwu
+      MYSQL_USER: xunwu
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-xunwu-local}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-xunwu-root-local}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=TCP -h 127.0.0.1 -u \"$${MYSQL_USER}\" --password=\"$${MYSQL_PASSWORD}\" \"$${MYSQL_DATABASE}\" -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  inference:
+    build: ./inference
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ./api
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/xunwu?allowPublicKeyRetrieval=true&sslMode=DISABLED&connectionTimeZone=UTC
+      SPRING_DATASOURCE_USERNAME: xunwu
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-xunwu-local}
+      INFERENCE_BASE_URL: http://inference:8000
+      INFERENCE_TIMEOUT_MS: ${INFERENCE_TIMEOUT_MS:-1000}
+      SAMPLE_FAILED_PLATFORMS: ${SAMPLE_FAILED_PLATFORMS:-}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      inference:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/actuator/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    environment:
+      API_PROXY_TARGET: http://api:8080
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/').then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql-data:

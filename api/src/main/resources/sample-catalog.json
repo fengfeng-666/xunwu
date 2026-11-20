@@ -1,0 +1,61 @@
+[
+  {
+    "id": "sony-720n-black", "category": "headphones", "format": "overEar", "noiseCancellation": true,
+    "name": "索尼 WH-CH720N", "brand": "索尼", "model": "WH-CH720N", "spec": "曜石黑", "image": "/assets/sony.png",
+    "evidence": {"summary": "开启降噪可听约 35 小时，机身约 192g。", "feature": "头戴式 · 主动降噪"},
+    "offers": [
+      {"id": "sony-black-jd", "platform": "jd", "sku": "demo-jd-720-b", "itemPriceCents": 59500, "requiredFeeCents": 400, "status": "available", "terms": "普通购买 · 样本已计配送费", "checkedAt": "2026-11-19T00:00:00Z", "sales": "1.2 万+（样本商品口径）", "stars": 4.8, "ratingCount": 8600},
+      {"id": "sony-black-tb", "platform": "taobao", "sku": "demo-tb-720-b", "itemPriceCents": 62900, "requiredFeeCents": 0, "status": "available", "terms": "普通购买 · 样本免配送费", "checkedAt": "2026-11-19T00:00:00Z", "sales": "3,000+（样本商品口径）", "stars": 4.8, "ratingCount": 1190},
+      {"id": "sony-black-pdd-region", "platform": "pdd", "sku": "demo-pdd-720-b-r", "itemPriceCents": 50900, "requiredFeeCents": 1000, "status": "restricted", "terms": "仅限上海配送且需新客资格，样本条件未核验", "checkedAt": "2026-11-19T00:00:00Z", "sales": null, "stars": null, "ratingCount": null},
+      {"id": "sony-black-pdd-expired", "platform": "pdd", "sku": "demo-pdd-720-b-x", "itemPriceCents": 59900, "requiredFeeCents": 0, "status": "expired", "terms": "样本链接已失效", "checkedAt": "2026-11-19T00:00:00Z", "sales": "800+（样本商品口径）", "stars": null, "ratingCount": null}
+    ]
+  },
+  {
+    "id": "sony-720n-blue", "category": "headphones", "format": "overEar", "noiseCancellation": true,
+    "name": "索尼 WH-CH720N", "brand": "索尼", "model": "WH-CH720N", "spec": "天空蓝", "image": null,
+    "evidence": {"summary": "天空蓝规格，开启降噪可听约 35 小时。", "feature": "头戴式 · 主动降噪"},
+    "offers": [
+      {"id": "sony-blue-jd", "platform": "jd", "sku": "demo-jd-720-l", "itemPriceCents": 63900, "requiredFeeCents": 0, "status": "available", "terms": "普通购买 · 样本免配送费", "checkedAt": "2026-11-19T00:00:00Z", "sales": null, "stars": null, "ratingCount": null}
+    ]
+  },
+  {
+    "id": "edifier-w820", "category": "headphones", "format": "overEar", "noiseCancellation": true,
+    "name": "漫步者 W820NB Plus", "brand": "漫步者", "model": "W820NB Plus", "spec": "云岩白", "image": "/assets/edifier.png",
+    "evidence": {"summary": "支持混合主动降噪，开启降噪可听约 33 小时。", "feature": "头戴式 · LDAC"},
+    "offers": [
+      {"id": "edifier-tb", "platform": "taobao", "sku": "demo-tb-w820", "itemPriceCents": 32900, "requiredFeeCents": 0, "status": "available", "terms": "普通购买 · 样本免配送费", "checkedAt": "2026-11-19T00:00:00Z", "sales": "2,000+（样本商品口径）", "stars": 4.8, "ratingCount": 1826}
+    ]
+  },
+  {
+    "id": "soundcore-space-one", "category": "headphones", "format": "overEar", "noiseCancellation": true,
+    "name": "声阔 Soundcore Space One", "brand": "声阔", "model": "Space One", "spec": "天际蓝", "image": "/assets/soundcore.png",
+    "evidence": {"summary": "支持双设备连接，开启降噪可听约 40 小时。", "feature": "头戴式 · 自适应降噪"},
+    "offers": [
+      {"id": "soundcore-pdd", "platform": "pdd", "sku": "demo-pdd-space", "itemPriceCents": 49900, "requiredFeeCents": 0, "status": "available", "terms": "普通购买 · 样本免配送费", "checkedAt": "2026-11-19T00:00:00Z", "sales": "5,000+（样本商品口径）", "stars": 4.7, "ratingCount": 2891}
+    ]
+  },
+  {
+    "id": "note-14", "category": "computer", "format": "laptop", "noiseCancellation": false,
+    "name": "Note 14 轻薄笔记本", "brand": "演示品牌", "model": "Note 14", "spec": "银色 · 16GB / 512GB", "image": null,
+    "evidence": {"summary": "16GB 内存适合日常办公多开，机身约 1.4kg。", "feature": "16GB 内存 · 512GB SSD"},
+    "offers": [
+      {"id": "note-14-jd", "platform": "jd", "sku": "demo-jd-note14", "itemPriceCents": 369900, "requiredFeeCents": 0, "status": "available", "terms": "普通购买 · 样本免配送费", "checkedAt": "2026-11-19T00:00:00Z", "sales": "1,000+（样本商品口径）", "stars": 4.8, "ratingCount": 830}
+    ]
+  },
+  {
+    "id": "desk-s", "category": "computer", "format": "desktop", "noiseCancellation": false,
+    "name": "Desk S 办公台式主机", "brand": "演示品牌", "model": "Desk S", "spec": "黑色 · 16GB / 1TB", "image": null,
+    "evidence": {"summary": "内置 1TB SSD，样本报价仅含主机。", "feature": "16GB 内存 · 1TB SSD"},
+    "offers": [
+      {"id": "desk-s-tb", "platform": "taobao", "sku": "demo-tb-desk", "itemPriceCents": 279900, "requiredFeeCents": 0, "status": "available", "terms": "普通购买 · 样本免配送费", "checkedAt": "2026-11-19T00:00:00Z", "sales": null, "stars": null, "ratingCount": null}
+    ]
+  },
+  {
+    "id": "nuts-15", "category": "food", "format": "snacks", "noiseCancellation": false,
+    "name": "烘烤每日坚果 15 袋装", "brand": "演示品牌", "model": "烘烤每日坚果", "spec": "原味 · 25g × 15 袋", "image": null,
+    "evidence": {"summary": "25g 独立小袋，含腰果、巴旦木和核桃。", "feature": "净含量 375g"},
+    "offers": [
+      {"id": "nuts-15-pdd", "platform": "pdd", "sku": "demo-pdd-nuts", "itemPriceCents": 3690, "requiredFeeCents": 0, "status": "available", "terms": "普通购买 · 样本免配送费", "checkedAt": "2026-11-19T00:00:00Z", "sales": "600+（样本商品口径）", "stars": 4.7, "ratingCount": 348}
+    ]
+  }
+]

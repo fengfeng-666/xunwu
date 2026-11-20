@@ -1,0 +1,4 @@
+# 排除本机 Python 虚拟环境及缓存，缩小推理镜像的构建上下文。
+.venv
+__pycache__
+.pytest_cache

@@ -1,3 +1,4 @@
+/* 定义静态原型与 Vue 页面共用的对话、商品卡、报价弹窗和响应式样式。 */
 :root {
   color-scheme: light;
   --canvas: #faf9f6;

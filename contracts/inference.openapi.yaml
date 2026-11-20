@@ -1,0 +1,133 @@
+# 定义业务服务调用 FastAPI 抽取购物条件和生成推荐理由的内部接口。
+openapi: 3.1.0
+info:
+  title: 寻物内部样本推理
+  version: 1.0.0
+servers:
+  - url: http://inference:8000
+paths:
+  /internal/v1/inference/requirements:
+    post:
+      operationId: extractRequirements
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequirementsInput'
+            example:
+              text: 我想买电脑
+              confirmed: {}
+              models:
+                - {model: Note 14, category: computer, specs: ['银色 · 16GB / 512GB']}
+      responses:
+        '200':
+          description: 候选条件和最多一个追问字段
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequirementsResult'
+              example:
+                candidates: {category: computer}
+                suggestedQuestion: format
+        '422':
+          $ref: '#/components/responses/InvalidInput'
+  /internal/v1/inference/reasons:
+    post:
+      operationId: explainProducts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReasonsInput'
+            example:
+              products:
+                - productId: note-14
+                  evidence: {summary: '16GB 内存适合日常办公多开，机身约 1.4kg。'}
+      responses:
+        '200':
+          description: 按输入商品 ID 返回至多三条样本理由
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReasonsResult'
+              example:
+                reasons:
+                  - productId: note-14
+                    text: 16GB 内存适合日常办公多开，机身约 1.4kg。
+                    evidenceRefs: [summary]
+        '422':
+          $ref: '#/components/responses/InvalidInput'
+components:
+  responses:
+    InvalidInput:
+      description: FastAPI 请求校验失败
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [detail]
+            properties:
+              detail:
+                type: array
+                items: {type: object}
+  schemas:
+    RequirementsInput:
+      type: object
+      additionalProperties: false
+      required: [text, confirmed, models]
+      properties:
+        text: {type: string, minLength: 1, maxLength: 160}
+        confirmed:
+          $ref: './web.openapi.yaml#/components/schemas/Criteria'
+        models:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [model, category, specs]
+            properties:
+              model: {type: string, minLength: 1, maxLength: 80}
+              category: {enum: [computer, headphones, food]}
+              specs: {type: array, items: {type: string}}
+    RequirementsResult:
+      type: object
+      additionalProperties: false
+      required: [candidates, suggestedQuestion]
+      properties:
+        candidates:
+          $ref: './web.openapi.yaml#/components/schemas/Criteria'
+        suggestedQuestion: {enum: [category, format, budget, null]}
+    ReasonsInput:
+      type: object
+      additionalProperties: false
+      required: [products]
+      properties:
+        products:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items:
+            type: object
+            additionalProperties: false
+            required: [productId, evidence]
+            properties:
+              productId: {type: string}
+              evidence: {type: object, additionalProperties: {type: string}}
+    ReasonsResult:
+      type: object
+      additionalProperties: false
+      required: [reasons]
+      properties:
+        reasons:
+          type: array
+          maxItems: 3
+          items:
+            type: object
+            additionalProperties: false
+            required: [productId, text, evidenceRefs]
+            properties:
+              productId: {type: string}
+              text: {type: string}
+              evidenceRefs: {type: array, minItems: 1, maxItems: 1, items: {type: string}}

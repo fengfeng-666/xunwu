@@ -1,8 +1,13 @@
+<!-- 介绍寻物项目，提供本地体验入口和主要文档链接。 -->
 # 寻物 · AI 购物助手
 
 根据一期 PRD 制作的响应式对话原型。首页可直接输入需求，也可点选示例开始对话。
 
-本地上手步骤、变更记录模板和交接说明见[开发与交接指南](DEVELOPMENT.md)。开发里程碑见[一期开发档期](PHASE-1-SCHEDULE.md)。
+日常改代码使用 `npm run dev`、`uv run` 和 `mvn spring-boot:run`，打开 `http://127.0.0.1:5174`。完整命令见[日常本机开发](DEVELOPMENT.md#日常本机开发)。
+
+验收整套环境时，在仓库根目录运行 `docker compose up --build --wait`，打开 `http://127.0.0.1:5173`。
+
+启动与验证步骤见[开发与交接指南](DEVELOPMENT.md)。开发里程碑见[一期开发档期](PHASE-1-SCHEDULE.md)，平台授权与实测进度见[平台验证矩阵](PLATFORM-VALIDATION.md)。
 
 **预览**
 

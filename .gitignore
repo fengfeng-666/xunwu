@@ -1,0 +1,10 @@
+# 排除本地环境配置、依赖目录及构建和测试产物，避免提交到仓库。
+.env
+node_modules/
+dist/
+target/
+__pycache__/
+.venv/
+.pytest_cache/
+playwright-report/
+test-results/

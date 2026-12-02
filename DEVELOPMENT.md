@@ -1,9 +1,9 @@
-<!-- 提供本地启动、联调验证、文件用途索引和开发交接记录。 -->
+<!-- 提供本地启动、联调验证、演示站发布步骤和开发交接记录。 -->
 # 开发与交接指南
 
 ## 本地上手
 
-先看[一期需求](ai-shopping-assistant-prd.md)、[技术选型](TECHNICAL-SELECTION.md)和[开发档期](PHASE-1-SCHEDULE.md)。
+先看[需求与开发文档](REQUIREMENTS-AND-PLAN.md)，里面有需求、技术方案、现有代码整改项和档期。
 
 ### 日常本机开发
 
@@ -53,7 +53,7 @@ API_PROXY_TARGET=http://127.0.0.1:8080 \
 | `SAMPLE_FAILED_PLATFORMS` | 模拟检索失败的平台，默认空。支持 `taobao,jd,pdd` 逗号分隔，如 `SAMPLE_FAILED_PLATFORMS=pdd docker compose up -d --wait`。复测后运行 `docker compose up -d --wait` 恢复默认。 |
 | `API_PROXY_TARGET`、`INFERENCE_BASE_URL` | Compose 已配置 `http://api:8080` 和 `http://inference:8000`。前端本机单独运行时，Vite 代理默认指向 `http://localhost:8080`。 |
 
-接口字段、状态和样例见 [Web OpenAPI](contracts/web.openapi.yaml) 和 [推理 OpenAPI](contracts/inference.openapi.yaml)。FastAPI 使用确定性的样本规则抽取字段并返回证据引用。Java 校验候选条件和引用，无法验证时用样本事实回退。样本购买链接指向 `example.com`。真实平台权限与字段证据见[平台验证矩阵](PLATFORM-VALIDATION.md)。
+接口字段、状态和样例见 [Web OpenAPI](contracts/web.openapi.yaml) 和 [推理 OpenAPI](contracts/inference.openapi.yaml)。FastAPI 使用确定性的样本规则抽取字段并返回证据引用。Java 校验候选条件和引用，无法验证时用样本事实回退。样本购买链接指向 `example.com`。真实平台的授权状态和字段验证要求见[平台接入](REQUIREMENTS-AND-PLAN.md#34-平台接入)。
 
 ### 联调验证
 
@@ -61,8 +61,6 @@ API_PROXY_TARGET=http://127.0.0.1:8080 \
 - 用 `mvn -B -f api/pom.xml package` 校验 Java 编译与打包。用 `uvx --from openapi-spec-validator openapi-spec-validator contracts/web.openapi.yaml contracts/inference.openapi.yaml` 检查接口契约。
 - 可通过 `curl -fsS -X POST http://127.0.0.1:5173/api/conversations` 创建会话，然后向 `/api/conversations/<id>/turns` 发送 `Content-Type: application/json` 的 `{"text":"我想买电脑"}`。收到追问后执行 `docker compose restart api mysql` 和 `docker compose up --wait`，再发送 `{"optionId":"format:laptop"}`，确认读取到当前追问和先前条件。
 - 用 `docker compose pause inference` 模拟超时。新会话发文本后，确认能手动点选品类、规格和预算，结果仍显示样本事实。结束后用 `docker compose unpause inference` 恢复服务。
-
-新人走查计划安排在 2026 年 11 月 25 日，由产品与测试协调一位首次接触仓库的同事。按本页从干净检出启动并完成电脑点选链路，记录用时、卡点、修订项和复测结果。参与人待确认。
 
 ### 静态原型
 
@@ -107,19 +105,6 @@ curl -fsS https://demo.example.com/root.txt | cmp - ~/root.txt
 
 用实际备案域名替换 `demo.example.com`。确认 `curl` 返回成功且内容一致后，在淘宝联盟表单提交校验。
 
-## 文件用途索引
-
-下列文件的用途集中记录在这里，以保留严格 JSON 格式、npm 生成内容、图片二进制数据和 Flyway 校验值。
-
-| 文件 | 用途 |
-| --- | --- |
-| [`api/src/main/resources/db/migration/V1__conversation.sql`](api/src/main/resources/db/migration/V1__conversation.sql) | 由 Flyway 初始化会话表、对话轮次表及外键。迁移已执行，文件内容参与校验。 |
-| [`api/src/main/resources/sample-catalog.json`](api/src/main/resources/sample-catalog.json) | 提供 Java 联调用的商品变体、平台报价、交易条件和推荐证据。 |
-| [`web/package-lock.json`](web/package-lock.json) | 记录 npm 解析出的完整依赖版本和完整性校验值，供 `npm ci` 复现安装。 |
-| [`assets/edifier.png`](assets/edifier.png) | 展示漫步者 W820NB Plus 耳机样本。 |
-| [`assets/sony.png`](assets/sony.png) | 展示索尼 WH-CH720N 曜石黑耳机样本。 |
-| [`assets/soundcore.png`](assets/soundcore.png) | 展示声阔 Soundcore Space One 耳机样本。 |
-
 ## 每次变更如何记录
 
 - 功能、修复和联调任务在对应 PR 描述中使用下方模板。直接在工作区交付的任务，可在本页「开发记录」追加一条。
@@ -140,6 +125,14 @@ curl -fsS https://demo.example.com/root.txt | cmp - ~/root.txt
 ```
 
 ## 开发记录
+
+### 2026-12-02 · 交接清理与文档合并
+
+- **需求与原因** 项目换人接手。四份规划文档内容重叠，档期已过期，接手时难以判断以哪份为准。
+- **改动与关键决定** 新增[需求与开发文档](REQUIREMENTS-AND-PLAN.md)，合并并取代 `ai-shopping-assistant-prd.md`、`TECHNICAL-SELECTION.md`、`PHASE-1-SCHEDULE.md` 和 `PLATFORM-VALIDATION.md`，四份旧文档已删除，可在提交 `eb1449c` 中查看。重写 README。本页删除文件用途索引和已过期的新人走查安排。静态原型和 `deploy/` 是线上备案演示站的来源，本次保留。源码、配置、契约和迁移均未改动。
+- **验证步骤与实测结果** 检索确认仓库内没有指向已删除文档的链接。本次操作的机器没有 Node、Java、Docker 和 bash，未执行构建、联调环境和端到端测试。
+- **待验证项** 在装有 Docker 的机器上按本页复现联调基线。新文档中的档期按一名全职开发估算，人数、平台授权时间和用户身份方案待确认，见该文档第 6 节。
+- **相关文档** [需求与开发文档](REQUIREMENTS-AND-PLAN.md)。
 
 ### 2026-11-19 · 阿里云 ECS 首次部署
 
@@ -182,7 +175,7 @@ curl -fsS https://demo.example.com/root.txt | cmp - ~/root.txt
 - **验证步骤与实测结果** 从只含交付文件的干净目录启动，四个服务均健康，空库成功应用 Flyway `V1`。同时重启 API 和 MySQL 后，原会话继续接受当前追问的选项。Java 打包、Web 构建、两份 OpenAPI 检查和 11 个契约样例均通过，Playwright 的 5 条测试全部通过。
 - **降级实测** 暂停 Python 后，需求提取和理由调用均在约 1 秒触发超时，手动点选可走完购物链路并返回样本事实。使用桩服务验证畸形响应、相互矛盾的候选条件和无依据理由均触发回退。单平台和全平台失败分别返回剩余样本和检索失败提示。
 - **待验证项** 三个平台的授权申请和真实字段调用需要业务开发使用项目账号完成，新人走查参与人待确认。真实商品报价、正式排序、账号收藏和链接刷新按后续档期推进。
-- **相关文档** [Web OpenAPI](contracts/web.openapi.yaml)、[推理 OpenAPI](contracts/inference.openapi.yaml)、[平台验证矩阵](PLATFORM-VALIDATION.md)。
+- **相关文档** [Web OpenAPI](contracts/web.openapi.yaml)、[推理 OpenAPI](contracts/inference.openapi.yaml)、[平台接入](REQUIREMENTS-AND-PLAN.md#34-平台接入)。
 
 ### 2026-11-19 · 原型上手基线
 
